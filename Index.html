@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Picnic - Sistema de Gestión</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════════════ MENU ══════════════════════════════════════ -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🧺</div>
+            <div>
+                <div class="logo-text">Picnic</div>
+                <div class="logo-sub">Modas & Accesorios</div>
+            </div>
+        </div>
+
+        <div class="new-sale-btn" onclick="showSection('ventas')">
+            + Nueva Venta
+        </div>
+
+        <div class="nav-section">Principal</div>
+        <div class="nav-btn active" onclick="showSection('dashboard'); setActive(this)">
+            <span class="icon"></span> Inicio
+        </div>
+
+        <div class="nav-section">Gestión</div>
+        <div class="nav-btn" onclick="showSection('ventas'); setActive(this)">
+            <span class="icon"></span> Ventas
+        </div>
+        <div class="nav-btn" onclick="showSection('compras'); setActive(this)">
+            <span class="icon"></span> Compras
+        </div>
+        <div class="nav-btn" onclick="showSection('inventario'); setActive(this)">
+            <span class="icon"></span> Inventario
+        </div>
+        <div class="nav-btn" onclick="showSection('categorias'); setActive(this)">
+            <span class="icon"></span> Categorías
+        </div>
+
+        <div class="nav-section">Análisis</div>
+        <div class="nav-btn" onclick="showSection('reportes'); setActive(this)">
+            <span class="icon"></span> Reportes
+        </div>
+        <div class="nav-btn" onclick="showSection('tendencias'); setActive(this)">
+            <span class="icon"></span> Tendencias
+        </div>
+    </aside>
+
+    <!-- ══════════════════════════════════════ MAIN ══════════════════════════════════════ -->
+    <div class="main">
+
+        <!--! Banner -->
+        <div class="topbar">
+            <div class="topbar-title" id="topbar-title">Dashboard</div>
+            <input class="topbar-search" type="text" placeholder="🔍  Buscar producto, compra, venta...">
+            <div class="avatar">IE</div>
+        </div>
+
+        <!--! Contenido -->
+        <div class="content">
+
+            <!-- ══════════════════════════ DASHBOARD ══════════════════════════ -->
+            <div class="section active" id="sec-dashboard">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Bienvenida, Tienda Picnic</div>
+                        <div class="page-subtitle">Resumen general del negocio · Hoy, 12 de Mayo 2026</div>
+                    </div>
+                    <button class="btn btn-outline">Filtrar rango</button>
+                </div>
+
+                <!--! Acciones rapidas -->
+                <div class="quick-actions">
+                    <div class="qa-card">
+                        <div class="qa-icon">👗</div>
+                        <div>
+                            <div class="qa-label">Nuevo Producto</div>
+                            <div class="qa-desc">Agregar al catálogo</div>
+                        </div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="qa-icon">🛍️</div>
+                        <div>
+                            <div class="qa-label">Nueva Compra</div>
+                            <div class="qa-desc">Registrar proveedor</div>
+                        </div>
+                    </div>
+                    <div class="qa-card">
+                        <div class="qa-icon">💰</div>
+                        <div>
+                            <div class="qa-label">Nueva Venta</div>
+                            <div class="qa-desc">Registrar transacción</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--! Estadisticas -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-label">Ventas del Día</div>
+                        <div class="stat-value pink">$100.00</div>
+                        <div class="stat-delta">▲ 12% vs ayer</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Ventas de la Semana</div>
+                        <div class="stat-value pink">$3,000.00</div>
+                        <div class="stat-delta">▲ 8% vs semana pasada</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Ventas del Mes</div>
+                        <div class="stat-value pink">$40,000.00</div>
+                        <div class="stat-delta down">▼ 3% vs mes pasado</div>
+                    </div>
+                </div>
+
+                <!--! Graficas -->
+                <div class="grid-2">
+                    <!--* Tendencias de categorías -->
+                    <div class="panel">
+                        <div class="panel-head">
+                            <span class="panel-title">Tendencias por Categoría</span>
+                            <span class="panel-action">Ver más →</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="chart-placeholder" style="height:160px;">
+                                <div class="bar" style="height:60%;"></div>
+                                <div class="bar" style="height:35%;"></div>
+                                <div class="bar" style="height:50%;"></div>
+                                <div class="bar" style="height:55%;"></div>
+                                <div class="bar" style="height:75%;"></div>
+                                <div class="bar" style="height:80%;"></div>
+                            </div>
+                            <div style="display:flex; gap:18px; margin-top:10px; flex-wrap:wrap;">
+                                <span class="pill pill-pink">Vestidos</span>
+                                <span class="pill pill-gold">Blusas</span>
+                                <span class="pill pill-cyan">Pantalones</span>
+                                <span class="pill pill-red">Shorts</span>
+                                <span class="pill pill-green">Faldas</span>
+                                <span class="pill pill-purple">Accesorios</span>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--* Más y menos vendidos -->
+                    <div class="panel">
+                        <div class="panel-head">
+                            <span class="panel-title">Más y Menos Vendidos</span>
+                            <span class="panel-action">Ver todos →</span>
+                        </div>
+                        <div class="panel-body">
+                            <svg class="linechart" viewBox="0 0 320 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#e8175d" stop-opacity="0.3" />
+                                        <stop offset="100%" stop-color="#e8175d" stop-opacity="0" />
+                                    </linearGradient>
+                                    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#f5c842" stop-opacity="0.3" />
+                                        <stop offset="100%" stop-color="#f5c842" stop-opacity="0" />
+                                    </linearGradient>
+                                </defs>
+                                <!--TODO-- Lineas de grafica -->
+                                <line x1="0" y1="30" x2="320" y2="30" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="1" />
+                                <line x1="0" y1="65" x2="320" y2="65" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="1" />
+                                <line x1="0" y1="100" x2="320" y2="100" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="1" />
+                                <!--TODO-- Area 1 -->
+                                <path d="M0 100 L45 80 L90 60 L135 50 L180 40 L225 30 L270 35 L315 25 L315 130 L0 130Z"
+                                    fill="url(#g1)" />
+                                <!--TODO-- Line 1 -->
+                                <polyline points="0,100 45,80 90,60 135,50 180,40 225,30 270,35 315,25" fill="none"
+                                    stroke="#e8175d" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <!--TODO-- Area 2 -->
+                                <path d="M0 110 L45 105 L90 95 L135 80 L180 75 L225 60 L270 70 L315 55 L315 130 L0 130Z"
+                                    fill="url(#g2)" />
+                                <!--TODO-- Line 2 -->
+                                <polyline points="0,110 45,105 90,95 135,80 180,75 225,60 270,70 315,55" fill="none"
+                                    stroke="#f5c842" stroke-width="2.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <!--TODO-- Puntos -->
+                                <circle cx="315" cy="25" r="4" fill="#e8175d" />
+                                <circle cx="315" cy="55" r="4" fill="#f5c842" />
+                            </svg>
+                            <div style="display:flex; gap:14px; margin-top:4px; font-size:0.75rem;">
+                                <span style="color:#e8175d;">● Más vendido</span>
+                                <span style="color:#f5c842;">● Menos vendido</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- !Ventas recientes -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <span class="panel-title">Ventas Recientes</span>
+                        <span class="panel-action" onclick="showSection('ventas'); setActiveByName('ventas')">Ver todas
+                            →</span>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Cantidad</th>
+                                <th>Total</th>
+                                <th>Estatus</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="mono">#0041</td>
+                                <td>Vestido Floral Largo</td>
+                                <td><span class="pill pill-pink">Vestidos</span></td>
+                                <td>2</td>
+                                <td class="mono">$580.00</td>
+                                <td><span class="pill pill-green">Pagado</span></td>
+                                <td>29 Mar 2026</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">#0040</td>
+                                <td>Blusa Bordada</td>
+                                <td><span class="pill pill-gold">Blusas</span></td>
+                                <td>1</td>
+                                <td class="mono">$240.00</td>
+                                <td><span class="pill pill-green">Pagado</span></td>
+                                <td>29 Mar 2026</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">#0039</td>
+                                <td>Pantalón Jogger</td>
+                                <td><span class="pill pill-cyan">Pantalones</span></td>
+                                <td>3</td>
+                                <td class="mono">$900.00</td>
+                                <td><span class="pill pill-gold">Pendiente</span></td>
+                                <td>28 Mar 2026</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">#0038</td>
+                                <td>Cinturón de Piel</td>
+                                <td><span class="pill pill-purple">Accesorios</span></td>
+                                <td>1</td>
+                                <td class="mono">$180.00</td>
+                                <td><span class="pill pill-green">Pagado</span></td>
+                                <td>28 Mar 2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════ SECCION VENTAS ══════════════════════════ -->
+            <div class="section" id="sec-ventas">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Ventas</div>
+                        <div class="page-subtitle">Registro y seguimiento de todas las transacciones</div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn btn-outline">Exportar</button>
+                        <button class="btn btn-pink">＋ Nueva Venta</button>
+                    </div>
+                </div>
+
+                <!--! Estadisticas -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Ventas Hoy</div>
+                        <div class="stat-value pink">$1,240.00</div>
+                        <div class="stat-delta">▲ 5 transacciones</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Ticket Promedio</div>
+                        <div class="stat-value pink">$248.00</div>
+                        <div class="stat-delta">▲ 18% este mes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Unidades Vendidas</div>
+                        <div class="stat-value pink">34</div>
+                        <div class="stat-delta">▲ 12 hoy</div>
+                    </div>
+                </div>
+
+                <!--! Formulario nueva venta -->
+                <div class="panel" style="margin-bottom:20px;">
+                    <div class="panel-head">
+                        <span class="panel-title">Registrar Nueva Venta</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-grid form-grid-3" style="margin-bottom:14px;">
+                            <div class="field"><label>Producto</label><select>
+                                    <option>Seleccionar producto...</option>
+                                    <option>Vestido Floral Largo</option>
+                                    <option>Blusa Bordada</option>
+                                    <option>Pantalón Jogger</option>
+                                </select></div>
+                            <div class="field"><label>Cantidad</label><input type="number" value="1" min="1"></div>
+                            <div class="field"><label>Precio Unitario</label><input type="text" value="$290.00"></div>
+                        </div>
+                        <div class="form-grid form-grid-3" style="margin-bottom:18px;">
+                            <div class="field"><label>Método de Pago</label><select>
+                                    <option>Efectivo</option>
+                                    <option>Tarjeta</option>
+                                    <option>Transferencia</option>
+                                </select></div>
+                            <div class="field"><label>Descuento (%)</label><input type="number" value="0" min="0"
+                                    max="100"></div>
+                            <div class="field"><label>Total a Cobrar</label><input type="text" value="$290.00"
+                                    style="color:var(--pink-soft); font-weight:700;"></div>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <button class="btn btn-pink">Registrar Venta</button>
+                            <button class="btn btn-outline">Limpiar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!--! Tabla de ventas -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <span class="panel-title">Historial de Ventas</span>
+                        <div style="display:flex; gap:8px;">
+                            <span class="pill pill-green">Hoy: 5</span>
+                            <span class="pill pill-cyan">Esta semana: 34</span>
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Cantidad</th>
+                                <th>P. Unit.</th>
+                                <th>Total</th>
+                                <th>Pago</th>
+                                <th>Estatus</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="mono">#0041</td>
+                                <td>Vestido Floral Largo</td>
+                                <td><span class="pill pill-pink">Vestidos</span></td>
+                                <td>2</td>
+                                <td class="mono">$290.00</td>
+                                <td class="mono">$580.00</td>
+                                <td>Efectivo</td>
+                                <td><span class="pill pill-green">Pagado</span></td>
+                                <td>29 Mar</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">#0040</td>
+                                <td>Blusa Bordada</td>
+                                <td><span class="pill pill-gold">Blusas</span></td>
+                                <td>1</td>
+                                <td class="mono">$240.00</td>
+                                <td class="mono">$240.00</td>
+                                <td>Tarjeta</td>
+                                <td><span class="pill pill-green">Pagado</span></td>
+                                <td>29 Mar</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">#0039</td>
+                                <td>Pantalón Jogger</td>
+                                <td><span class="pill pill-cyan">Pantalones</span></td>
+                                <td>3</td>
+                                <td class="mono">$300.00</td>
+                                <td class="mono">$900.00</td>
+                                <td>Transferencia</td>
+                                <td><span class="pill pill-gold">Pendiente</span></td>
+                                <td>28 Mar</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">#0038</td>
+                                <td>Cinturón de Piel</td>
+                                <td><span class="pill pill-pink">Accesorios</span></td>
+                                <td>1</td>
+                                <td class="mono">$180.00</td>
+                                <td class="mono">$180.00</td>
+                                <td>Efectivo</td>
+                                <td><span class="pill pill-green">Pagado</span></td>
+                                <td>28 Mar</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">#0037</td>
+                                <td>Falda Midi Línea A</td>
+                                <td><span class="pill pill-pink">Faldas</span></td>
+                                <td>2</td>
+                                <td class="mono">$320.00</td>
+                                <td class="mono">$640.00</td>
+                                <td>Tarjeta</td>
+                                <td><span class="pill pill-red">Cancelado</span></td>
+                                <td>27 Mar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════ SECCION COMPRAS ══════════════════════════ -->
+            <div class="section" id="sec-compras">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Compras</div>
+                        <div class="page-subtitle">Control de adquisiciones y proveedores</div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn btn-outline">Exportar</button>
+                        <button class="btn btn-pink">＋ Nueva Compra</button>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-label">Gasto este Mes</div>
+                        <div class="stat-value pink">$18,400.00</div>
+                        <div class="stat-delta down">▼ 6% vs mes anterior</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Órdenes Activas</div>
+                        <div class="stat-value pink">7</div>
+                        <div class="stat-delta">▲ 2 en tránsito</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Proveedores</div>
+                        <div class="stat-value pink">12</div>
+                        <div class="stat-delta">3 activos este mes</div>
+                    </div>
+                </div>
+
+                <!--! Formulario nueva compra -->
+                <div class="panel" style="margin-bottom:20px;">
+                    <div class="panel-head">
+                        <span class="panel-title">Registrar Nueva Compra</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-grid form-grid-3" style="margin-bottom:14px;">
+                            <div class="field"><label>Proveedor</label><select>
+                                    <option>Seleccionar proveedor...</option>
+                                    <option>Distribuidora Moda Norte</option>
+                                    <option>Fashion Import S.A.</option>
+                                    <option>Textiles Potosí</option>
+                                </select></div>
+                            <div class="field"><label>Fecha de Compra</label><input type="date" value="2026-03-29">
+                            </div>
+                            <div class="field"><label>Estado</label><select>
+                                    <option>En tránsito</option>
+                                    <option>Recibido</option>
+                                    <option>Pendiente de pago</option>
+                                </select></div>
+                        </div>
+                        <div class="form-grid form-grid-3" style="margin-bottom:14px;">
+                            <div class="field"><label>Producto Adquirido</label><select>
+                                    <option>Vestidos de Temporada</option>
+                                    <option>Blusas Bordadas</option>
+                                    <option>Pantalones</option>
+                                </select></div>
+                            <div class="field"><label>Cantidad de Piezas</label><input type="number" value="50"></div>
+                            <div class="field"><label>Costo Total</label><input type="text" value="$4,500.00"></div>
+                        </div>
+                        <div class="form-grid form-grid-1" style="margin-bottom:18px;">
+
+                            <div class="field"><label>Notas</label><input type="text" placeholder="Observaciones...">
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <button class="btn btn-pink">Registrar Compra</button>
+                            <button class="btn btn-outline">Limpiar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!--! Tabla compras -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <span class="panel-title">Historial de Compras</span>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Proveedor</th>
+                                <th>Producto</th>
+                                <th>Piezas</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="mono">#1</td>
+                                <td>Dist. Moda Norte</td>
+                                <td>Vestidos de Temporada</td>
+                                <td>50</td>
+                                <td class="mono">$4,500.00</td>
+                                <td><span class="pill pill-cyan">En tránsito</span></td>
+                                <td>28 Mar</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">#2</td>
+                                <td>Fashion Import S.A.</td>
+                                <td>Blusas Bordadas</td>
+                                <td>80</td>
+                                <td class="mono">$3,200.00</td>
+                                <td><span class="pill pill-green">Recibido</span></td>
+                                <td>25 Mar</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">#3</td>
+                                <td>Textiles Potosí</td>
+                                <td>Pantalones Jogger</td>
+                                <td>60</td>
+                                <td class="mono">$5,400.00</td>
+                                <td><span class="pill pill-green">Recibido</span></td>
+                                <td>20 Mar</td>
+                            </tr>
+                            <tr>
+                                <td class="mono">#4</td>
+                                <td>Accesorios del Centro</td>
+                                <td>Cinturones y Bolsas</td>
+                                <td>30</td>
+                                <td class="mono">$1,800.00</td>
+
+                                <td><span class="pill pill-gold">Pend. Pago</span></td>
+                                <td>15 Mar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════ SECCION INVENTARIO ══════════════════════════ -->
+            <div class="section" id="sec-inventario">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Inventario</div>
+                        <div class="page-subtitle">Control de existencias y stock de productos</div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn btn-outline">Filtrar</button>
+                        <button class="btn btn-pink">＋ Agregar Producto</button>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Productos</div>
+                        <div class="stat-value pink">248</div>
+                        <div class="stat-delta">▲ 12 este mes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Stock Bajo (&lt;5)</div>
+                        <div class="stat-value pink" style="color:var(--red);">4</div>
+                        <div class="stat-delta down">⚠ Reabastecer pronto</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Valor del Inventario</div>
+                        <div class="stat-value pink">$124,800</div>
+                        <div class="stat-delta">Estimado actual</div>
+                    </div>
+                </div>
+
+                <!--! Alertas de stock bajo -->
+                <div class="panel" style="margin-bottom:20px; border-color: rgba(244,63,94,0.3);">
+                    <div class="panel-head" style="background:rgba(244,63,94,0.07);">
+                        <span class="panel-title">Alertas de Stock Bajo</span>
+                        <span class="pill pill-red">4 productos</span>
+                    </div>
+                    <div class="panel-body" style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <div
+                            style="background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.25); border-radius:8px; padding:10px 14px; font-size:0.8rem;">
+                            <div style="font-weight:700;">Vestido Midi Rosa</div>
+                            <div style="color:var(--gold); font-family:'DM Mono',monospace; font-size:0.75rem;">Stock: 2
+                                piezas</div>
+                        </div>
+                        <div
+                            style="background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.25); border-radius:8px; padding:10px 14px; font-size:0.8rem;">
+                            <div style="font-weight:700;">Blusa de Lino Blanca</div>
+                            <div style="color:var(--gold); font-family:'DM Mono',monospace; font-size:0.75rem;">Stock: 1
+                                pieza</div>
+                        </div>
+                        <div
+                            style="background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.25); border-radius:8px; padding:10px 14px; font-size:0.8rem;">
+                            <div style="font-weight:700;">Cinturón Trenzado</div>
+                            <div style="color:var(--gold); font-family:'DM Mono',monospace; font-size:0.75rem;">Stock: 4
+                                piezas</div>
+                        </div>
+                        <div
+                            style="background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.25); border-radius:8px; padding:10px 14px; font-size:0.8rem;">
+                            <div style="font-weight:700;">Falda Verde</div>
+                            <div style="color:var(--gold); font-family:'DM Mono',monospace; font-size:0.75rem;">Stock: 3
+                                piezas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--! Grid de productos -->
+                <div style="margin-bottom:14px;">
+                    <span class="pill pill-pink" style="margin-right:6px;">Todos</span>
+                    <span class="pill pill-gold" style="margin-right:6px; cursor:pointer;">Vestidos</span>
+                    <span class="pill pill-cyan" style="margin-right:6px; cursor:pointer;">Blusas</span>
+                    <span class="pill pill-green" style="margin-right:6px; cursor:pointer;">Pantalones</span>
+                    <span class="pill pill-purple" style="margin-right:6px; cursor:pointer;">Accesorios</span>
+                    <span class="pill" style="background:rgba(255,255,255,0.07); cursor:pointer;">Faldas</span>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-thumb">👗</div>
+                        <div class="product-info">
+                            <div class="product-name">Vestido Floral Largo</div>
+                            <div class="product-meta">Tallas: S, M, L · Colores: 3</div>
+                            <div class="product-price">$290.00</div>
+                            <div class="product-stock">Stock: <span style="color:var(--green);">28 piezas</span></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-thumb">👚</div>
+                        <div class="product-info">
+                            <div class="product-name">Blusa Bordada</div>
+                            <div class="product-meta">Tallas: XS, S, M · Colores: 5</div>
+                            <div class="product-price">$240.00</div>
+                            <div class="product-stock">Stock: <span style="color:var(--gold);">6 piezas</span></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-thumb">👖</div>
+                        <div class="product-info">
+                            <div class="product-name">Pantalón Jogger</div>
+                            <div class="product-meta">Tallas: S, M, L, XL · Colores: 4</div>
+                            <div class="product-price">$300.00</div>
+                            <div class="product-stock">Stock: <span style="color:var(--green);">42 piezas</span></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-thumb">👜</div>
+                        <div class="product-info">
+                            <div class="product-name">Bolsa de Mano</div>
+                            <div class="product-meta">Colores: 6 · Materiales: 2</div>
+                            <div class="product-price">$420.00</div>
+                            <div class="product-stock">Stock: <span style="color:var(--gold);">2 piezas</span></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-thumb">👒</div>
+                        <div class="product-info">
+                            <div class="product-name">Sombrero de Paja</div>
+                            <div class="product-meta">Talla única · Colores: 3</div>
+                            <div class="product-price">$180.00</div>
+                            <div class="product-stock">Stock: <span style="color:var(--green);">15 piezas</span></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-thumb">🩱</div>
+                        <div class="product-info">
+                            <div class="product-name">Falda Midi Línea A</div>
+                            <div class="product-meta">Tallas: S, M, L · Colores: 4</div>
+                            <div class="product-price">$320.00</div>
+                            <div class="product-stock">Stock: <span style="color:var(--gold);">5 piezas</span></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-thumb">🧣</div>
+                        <div class="product-info">
+                            <div class="product-name">Bufanda de Seda</div>
+                            <div class="product-meta">Talla única · Estampados: 8</div>
+                            <div class="product-price">$150.00</div>
+                            <div class="product-stock">Stock: <span style="color:var(--green);">20 piezas</span></div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-thumb">💍</div>
+                        <div class="product-info">
+                            <div class="product-name">Set de Aretes</div>
+                            <div class="product-meta">Modelos: 12 · Metales: 2</div>
+                            <div class="product-price">$90.00</div>
+                            <div class="product-stock">Stock: <span style="color:var(--green);">35 piezas</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════ SECCION CATEGORÍAS ══════════════════════════ -->
+            <div class="section" id="sec-categorias">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Categorías</div>
+                        <div class="page-subtitle">Organización de productos por tipo de prenda</div>
+                    </div>
+                    <button class="btn btn-pink">＋ Nueva Categoría</button>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Categorías</div>
+                        <div class="stat-value pink">8</div>
+                        <div class="stat-delta">Activas en catálogo</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Categoría Top</div>
+                        <div class="stat-value pink" style="font-size:1.1rem; margin-top:4px;">Vestidos 👗</div>
+                        <div class="stat-delta">▲ 34% de ventas totales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Productos sin Cat.</div>
+                        <div class="stat-value pink" style="color:var(--gold);">3</div>
+                        <div class="stat-delta down">⚠ Por clasificar</div>
+                    </div>
+                </div>
+
+                <!--! Crear categoría rápida -->
+                <div class="panel" style="margin-bottom:24px;">
+                    <div class="panel-head">
+                        <span class="panel-title">Crear Nueva Categoría</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-grid form-grid-3">
+                            <div class="field"><label>Nombre</label><input type="text"
+                                    placeholder="Ej. Vestidos, Blusas..."></div>
+                            <div class="field"><label>Descripción</label><input type="text"
+                                    placeholder="Breve descripción..."></div>
+                            <div class="field"><label>Color de Etiqueta</label><select>
+                                    <option>Rosa (principal)</option>
+                                    <option>Dorado</option>
+                                    <option>Cian</option>
+                                    <option>Verde</option>
+                                    <option>Rojo</option>
+                                    <option>Morado</option>
+                                    <option>Blanco</option>
+                                </select></div>
+                        </div>
+                        <button class="btn btn-pink" style="margin-top:14px;">Guardar Categoría</button>
+                    </div>
+                </div>
+
+                <!--! Grid categorías -->
+                <div class="cat-grid">
+                    <div class="cat-card">
+                        <div class="cat-icon">👗</div>
+                        <div class="cat-name">Vestidos</div>
+                        <div class="cat-count">42 productos · 34% ventas</div>
+                        <div class="cat-bar-wrap">
+                            <div class="cat-bar-fill" style="width:85%;"></div>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-icon">👚</div>
+                        <div class="cat-name">Blusas</div>
+                        <div class="cat-count">38 productos · 22% ventas</div>
+                        <div class="cat-bar-wrap">
+                            <div class="cat-bar-fill" style="width:65%; background:var(--gold);"></div>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-icon">👖</div>
+                        <div class="cat-name">Pantalones</div>
+                        <div class="cat-count">31 productos · 18% ventas</div>
+                        <div class="cat-bar-wrap">
+                            <div class="cat-bar-fill" style="width:50%; background:var(--cyan);"></div>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-icon">👜</div>
+                        <div class="cat-name">Accesorios</div>
+                        <div class="cat-count">55 productos · 12% ventas</div>
+                        <div class="cat-bar-wrap">
+                            <div class="cat-bar-fill" style="width:40%; background:var(--green);"></div>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-icon">🩱</div>
+                        <div class="cat-name">Faldas</div>
+                        <div class="cat-count">24 productos · 8% ventas</div>
+                        <div class="cat-bar-wrap">
+                            <div class="cat-bar-fill" style="width:30%; background:var(--pink-soft);"></div>
+                        </div>
+                    </div>
+                    <div class="cat-card">
+                        <div class="cat-icon">🧥</div>
+                        <div class="cat-name">Chamarras</div>
+                        <div class="cat-count">18 productos · 6% ventas</div>
+                        <div class="cat-bar-wrap">
+                            <div class="cat-bar-fill" style="width:20%; background:#a855f7;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════ SECCION REPORTES ══════════════════════════ -->
+            <div class="section" id="sec-reportes">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Reportes</div>
+                        <div class="page-subtitle">Análisis histórico y generación de informes</div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <select class="topbar-search" style="width:auto;">
+                            <option>Mayo 2026</option>
+                            <option>Abril 2026</option>
+                            <option>Marzo 2026</option>
+                            <option>Febrero 2026</option>
+                            <option>Enero 2026</option>
+                        </select>
+                        <button class="btn btn-pink">Exportar PDF</button>
+                    </div>
+                </div>
+
+                <!--! Tipo de reporte -->
+                <div class="report-cards">
+                    <div class="report-card" style="border-color:var(--border-pink);">
+                        <div class="report-card-icon">💰</div>
+                        <div>
+                            <div class="report-card-title">Reporte de Ventas</div>
+                            <div class="report-card-desc">Ingresos totales, ticket promedio, ventas por día, semana y
+                                mes. Comparativa con períodos anteriores.</div>
+                        </div>
+                        <span class="pill pill-pink" style="white-space:nowrap;">Activo</span>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-card-icon">📦</div>
+                        <div>
+                            <div class="report-card-title">Reporte de Inventario</div>
+                            <div class="report-card-desc">Estado del stock, productos con más rotación, alertas de
+                                reabasto y valor total del inventario.</div>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-card-icon">🛍️</div>
+                        <div>
+                            <div class="report-card-title">Reporte de Compras</div>
+                            <div class="report-card-desc">Gasto por proveedor, productos adquiridos y comparativa de
+                                costos entre períodos.</div>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <div class="report-card-icon">📈</div>
+                        <div>
+                            <div class="report-card-title">Reporte de Tendencias</div>
+                            <div class="report-card-desc">Categorías más vendidas por temporada, productos con mayor
+                                crecimiento y predicciones de demanda.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--! KPIs del período -->
+                <div class="panel" style="margin-bottom:20px;">
+                    <div class="panel-head">
+                        <span class="panel-title">Resumen del Período — Mayo 2026</span>
+                        <span class="pill pill-green">Generado hoy</span>
+                    </div>
+                    <div class="panel-body">
+                        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px;">
+                            <div style="text-align:center; padding:14px; background:var(--card2); border-radius:10px;">
+                                <div
+                                    style="font-size:1.6rem; font-weight:800; color:var(--pink-soft); font-family:'DM Mono',monospace;">
+                                    $40k</div>
+                                <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">Ingresos
+                                    totales</div>
+                            </div>
+                            <div style="text-align:center; padding:14px; background:var(--card2); border-radius:10px;">
+                                <div
+                                    style="font-size:1.6rem; font-weight:800; color:var(--gold); font-family:'DM Mono',monospace;">
+                                    248</div>
+                                <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">Unidades
+                                    vendidas</div>
+                            </div>
+                            <div style="text-align:center; padding:14px; background:var(--card2); border-radius:10px;">
+                                <div
+                                    style="font-size:1.6rem; font-weight:800; color:var(--cyan); font-family:'DM Mono',monospace;">
+                                    $161</div>
+                                <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">Ticket promedio
+                                </div>
+                            </div>
+                            <div style="text-align:center; padding:14px; background:var(--card2); border-radius:10px;">
+                                <div
+                                    style="font-size:1.6rem; font-weight:800; color:var(--green); font-family:'DM Mono',monospace;">
+                                    89%</div>
+                                <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">Tasa de cobro
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Gráfica de barras reporte -->
+                        <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">Ventas diarias —
+                            Marzo 2026</div>
+                        <div class="chart-placeholder" style="height:130px;">
+                            <div class="bar" style="height:55%;"></div>
+                            <div class="bar" style="height:40%;"></div>
+                            <div class="bar" style="height:65%;"></div>
+                            <div class="bar" style="height:48%;"></div>
+                            <div class="bar" style="height:72%;"></div>
+                            <div class="bar" style="height:60%;"></div>
+                            <div class="bar" style="height:85%;"></div>
+                            <div class="bar" style="height:90%;"></div>
+                            <div class="bar" style="height:70%;"></div>
+                            <div class="bar" style="height:55%;"></div>
+                            <div class="bar" style="height:80%;"></div>
+                            <div class="bar" style="height:68%;"></div>
+                            <div class="bar" style="height:75%;"></div>
+                            <div class="bar" style="height:88%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--! Tabla top productos -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <span class="panel-title">Top 5 Productos del Mes</span>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Unidades</th>
+                                <th>Ingresos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="color:var(--text-muted); font-weight:800;">01</td>
+                                <td>Vestido Floral Largo</td>
+                                <td><span class="pill pill-pink">Vestidos</span></td>
+                                <td>42</td>
+                                <td class="mono">$12,180.00</td>
+                            </tr>
+                            <tr>
+                                <td style="color:var(--text-muted); font-weight:800;">02</td>
+                                <td>Blusa Bordada</td>
+                                <td><span class="pill pill-gold">Blusas</span></td>
+                                <td>38</td>
+                                <td class="mono">$9,120.00</td>
+                            </tr>
+                            <tr>
+                                <td style="color:var(--text-muted); font-weight:800;">03</td>
+                                <td>Pantalón Jogger</td>
+                                <td><span class="pill pill-cyan">Pantalones</span></td>
+                                <td>29</td>
+                                <td class="mono">$8,700.00</td>
+                            </tr>
+                            <tr>
+                                <td style="color:var(--text-muted); font-weight:800;">04</td>
+                                <td>Bolsa de Mano</td>
+                                <td><span class="pill pill-pink">Accesorios</span></td>
+                                <td>18</td>
+                                <td class="mono">$7,560.00</td>
+                            </tr>
+                            <tr>
+                                <td style="color:var(--text-muted); font-weight:800;">05</td>
+                                <td>Falda Midi Línea A</td>
+                                <td><span class="pill pill-pink">Faldas</span></td>
+                                <td>12</td>
+                                <td class="mono">$3,840.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ══════════════════════════ SECCION TENDENCIAS ══════════════════════════ -->
+            <div class="section" id="sec-tendencias">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Tendencias</div>
+                        <div class="page-subtitle">Análisis de consumo interno y tendencias de moda en la web</div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn btn-outline btn-sm">Actualizar</button>
+                        <span class="pill pill-cyan" style="line-height:2rem;">Fuente: API Moda</span>
+                    </div>
+                </div>
+
+                <!--! 2 columnas: tienda vs web -->
+                <div class="grid-2" style="margin-bottom:0;">
+
+                    <!--* Tendencias internas -->
+                    <div>
+                        <div
+                            style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-muted); margin-bottom:12px;">
+                            📦 Tendencias en Tienda Picnic</div>
+                        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:24px;">
+                            <div class="trend-card">
+                                <div class="trend-rank">01</div>
+                                <div class="trend-icon">👗</div>
+                                <div class="trend-info">
+                                    <div class="trend-name">Vestidos Florales</div>
+                                    <div class="trend-source">42 ventas este mes</div>
+                                </div>
+                            </div>
+                            <div class="trend-card">
+                                <div class="trend-rank">02</div>
+                                <div class="trend-icon">👚</div>
+                                <div class="trend-info">
+                                    <div class="trend-name">Blusas Bordadas</div>
+                                    <div class="trend-source">38 ventas este mes</div>
+                                </div>
+                            </div>
+                            <div class="trend-card">
+                                <div class="trend-rank">03</div>
+                                <div class="trend-icon">👖</div>
+                                <div class="trend-info">
+                                    <div class="trend-name">Pantalones Jogger</div>
+                                    <div class="trend-source">29 ventas este mes</div>
+                                </div>
+                            </div>
+                            <div class="trend-card">
+                                <div class="trend-rank">04</div>
+                                <div class="trend-icon">👜</div>
+                                <div class="trend-info">
+                                    <div class="trend-name">Bolsas de Mano</div>
+                                    <div class="trend-source">18 ventas este mes</div>
+                                </div>
+                            </div>
+                            <div class="trend-card">
+                                <div class="trend-rank">05</div>
+                                <div class="trend-icon">🩱</div>
+                                <div class="trend-info">
+                                    <div class="trend-name">Faldas Midi</div>
+                                    <div class="trend-source">12 ventas este mes</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--* Tendencias web (API) -->
+                    <div>
+                        <div
+                            style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1.5px; color:var(--text-muted); margin-bottom:12px;">
+                            🌐 Tendencias en la Web (API)</div>
+                        <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:24px;">
+                            <div class="trend-card" style="border-color:rgba(56,189,248,0.25);">
+                                <div class="trend-rank" style="color:var(--cyan);">01</div>
+                                <div class="trend-icon">👗</div>
+                                <div class="trend-info">
+                                    <div class="trend-name">Vestidos Midi</div>
+                                    <div class="trend-source">Google Trends · México</div>
+                                </div>
+                            </div>
+                            <div class="trend-card" style="border-color:rgba(56,189,248,0.25);">
+                                <div class="trend-rank" style="color:var(--cyan);">02</div>
+                                <div class="trend-icon">🧥</div>
+                                <div class="trend-info">
+                                    <div class="trend-name">Chamarras de Mezclilla</div>
+                                    <div class="trend-source">Google Trends · México</div>
+                                </div>
+                            </div>
+                            <div class="trend-card" style="border-color:rgba(56,189,248,0.25);">
+                                <div class="trend-rank" style="color:var(--cyan);">03</div>
+                                <div class="trend-icon">👠</div>
+                                <div class="trend-info">
+                                    <div class="trend-name">Sandalias de Plataforma</div>
+                                    <div class="trend-source">Redes Sociales · Moda</div>
+                                </div>
+                            </div>
+                            <div class="trend-card" style="border-color:rgba(56,189,248,0.25);">
+                                <div class="trend-rank" style="color:var(--cyan);">04</div>
+                                <div class="trend-icon">🌸</div>
+                                <div class="trend-info">
+                                    <div class="trend-name">Estampados Florales</div>
+                                    <div class="trend-source">Pinterest · Primavera 2026</div>
+                                </div>
+                            </div>
+                            <div class="trend-card" style="border-color:rgba(56,189,248,0.25);">
+                                <div class="trend-rank" style="color:var(--cyan);">05</div>
+                                <div class="trend-icon">🟤</div>
+                                <div class="trend-info">
+                                    <div class="trend-name">Tonos Tierra / Nude</div>
+                                    <div class="trend-source">Instagram · #modamexico</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--! Oportunidades de cruce -->
+                <div class="panel" style="margin-bottom:20px; border-color:rgba(245,200,66,0.3);">
+                    <div class="panel-head" style="background:rgba(245,200,66,0.06);">
+                        <span class="panel-title">Oportunidades Detectadas</span>
+                        <span class="pill pill-gold">Análisis Cruzado</span>
+                    </div>
+                    <div class="panel-body">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                            <div
+                                style="padding:14px; background:rgba(245,200,66,0.07); border-radius:10px; border:1px solid rgba(245,200,66,0.2);">
+                                <div style="font-size:0.88rem; font-weight:700; margin-bottom:6px;">Alta demanda web,
+                                    tienes stock</div>
+                                <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.6;">Vestidos
+                                    Florales son tendencia en redes y también tu producto más vendido. Considera ampliar
+                                    variedad y colores.</div>
+                            </div>
+                            <div
+                                style="padding:14px; background:rgba(56,189,248,0.07); border-radius:10px; border:1px solid rgba(56,189,248,0.2);">
+                                <div style="font-size:0.88rem; font-weight:700; margin-bottom:6px;">Tendencia web,
+                                    aún no en tienda</div>
+                                <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.6;">Chamarras de
+                                    Mezclilla suben en búsquedas web pero no están en tu catálogo. Oportunidad de compra
+                                    a proveedor.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                    <!--! Gráfica comparativa -->
+                <div class="panel">
+                        <div class="panel-head">
+                            <span class="panel-title">Comparativa: Tienda vs Tendencias Web</span>
+                        </div>
+                        <div class="panel-body">
+                            <div style="display:flex; gap:14px; margin-bottom:12px; font-size:0.75rem;">
+                                <span style="color:var(--pink);">█ Ventas tienda</span>
+                                <span style="color:var(--cyan);">█ Interés web</span>
+                            </div>
+                            <div class="chart-placeholder" style="height:150px; gap:18px;">
+                                <div style="height:100%; flex:1; display:flex; align-items:flex-end; gap:3px;">
+                                    <div class="bar" style="height:85%; flex:1;"></div>
+                                    <div class="bar cyan" style="height:90%; flex:1;"></div>
+                                </div>
+                                <div style="height:100%; flex:1; display:flex; align-items:flex-end; gap:3px;">
+                                    <div class="bar" style="height:70%; flex:1;"></div>
+                                    <div class="bar cyan" style="height:55%; flex:1;"></div>
+                                </div>
+                                <div style="height:100%; flex:1; display:flex; align-items:flex-end; gap:3px;">
+                                    <div class="bar" style="height:55%; flex:1;"></div>
+                                    <div class="bar cyan" style="height:75%; flex:1;"></div>
+                                </div>
+                                <div style="height:100%; flex:1; display:flex; align-items:flex-end; gap:3px;">
+                                    <div class="bar" style="height:40%; flex:1;"></div>
+                                    <div class="bar cyan" style="height:30%; flex:1;"></div>
+                                </div>
+                                <div style="height:100%; flex:1; display:flex; align-items:flex-end; gap:3px;">
+                                    <div class="bar" style="height:25%; flex:1;"></div>
+                                    <div class="bar cyan" style="height:70%; flex:1;"></div>
+                                </div>
+                            </div>
+                            <div
+                                style="display:flex; gap:18px; margin-top:10px; font-size:0.72rem; color:var(--text-muted); padding:0 4px;">
+                                <span style="flex:1; text-align:center;">Vestidos</span>
+                                <span style="flex:1; text-align:center;">Blusas</span>
+                                <span style="flex:1; text-align:center;">Pantalones</span>
+                                <span style="flex:1; text-align:center;">Accesorios</span>
+                                <span style="flex:1; text-align:center;">Chamarras</span>
+                            </div>
+                        </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="fuction.js"></script>
+</body>
+
+</html>
